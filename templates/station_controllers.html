@@ -1,0 +1,73 @@
+{% extends 'extends/structure.html' %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <h5 class="mt-4">DSC Controllers Status</h5>
+    <div class="row">
+        {% for pump in pumps %}
+        <div class="col-md-3 mb-4">
+            <div class="card pump-card {{ pump.status }}">
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ pump.name }}</h5>
+                    <div class="nozzles d-flex justify-content-center flex-wrap gap-2">
+                        {% for nozzle in pump.nozzles %}
+                        <div class="nozzle {{ nozzle.status }}">
+                            {{ nozzle.label }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+        {% include 'includes/transactions_table.html' %}
+        
+</div>
+
+
+
+
+<script>
+const ws = new WebSocket(`ws://${location.host}/ws/transactions`);
+
+ws.onmessage = (event) => {
+    const tx = JSON.parse(event.data);
+    const tbody = document.querySelector("#datatablesSimple tbody");
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+        <td>x–</td>
+        <td>${tx.controller_name || "Pump x"}</td>
+        <td>${new Date().toLocaleString()}</td>
+        <td>${tx.datetime}</td>
+        <td>${tx.pump_address}</td>
+        <td>${tx.nozzle}</td>
+        <td>${tx.product_name}</td>
+        <td>${tx.unit_price.toFixed(2)}</td>
+        <td>${tx.volume.toFixed(2)}</td>
+        <td>${tx.amount.toFixed(2)}</td>
+    `;
+    tbody.prepend(row);            // newest first
+
+    
+    row.classList.add("new-row");
+    setTimeout(() => row.classList.remove("new-row"), 1500);
+
+    const rows = tbody.querySelectorAll("tr");
+    if (rows.length > 100) rows[rows.length - 1].remove(); // keep recent 100
+};
+
+ws.onerror = (e) => console.error("WS error:", e);
+</script>
+
+<style>
+/* When a new row arrives, flash light green then fade back */
+.new-row {
+  background-color: #d4edda !important;  /* pale green */
+  transition: background-color 1.5s ease;
+}
+</style>
+
+
+{% endblock %}

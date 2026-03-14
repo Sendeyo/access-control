@@ -1,0 +1,44 @@
+{
+  "deviceName": "TEST",
+  "ledBrightness": 100,
+  "mode": 1,
+  "light": {
+    "access": "000255000",
+    "deny": "255000000",
+    "acessAnimation": "rainbow",
+    "denyAnimation": "rainbow",
+    "lightDuration": 2000,
+    "numberOfBlinks": 1,
+    "blinkOnDuration": 100,
+    "blinkOffDuration": 10
+  },
+  "sound": {
+    "tapDetectionSound": false,
+    "onStatusSound": false,
+    "soundDuration": 100
+  },
+  "wifi": {
+    "ssid": "SEND",
+    "password": "admin"
+  },
+  "hotspot": {
+    "ssid": "sendpi",
+    "password": "12345678"
+  },
+  "server": {
+    "enable": true,
+    "address": "35.202.151.232.sasa",
+    "port": 8000
+  },
+  "mqtt": {
+    "enable": true,
+    "host": "35.202.151.232",
+    "port": 1883,
+    "topic": "jas/tap",
+    "user": "admin",
+    "pass": "admin"
+  },
+  "iot": {
+    "enabled": true
+  }
+}

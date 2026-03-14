@@ -1,0 +1,40 @@
+{% extends 'extends/structure.html' %}
+
+{% block content %}
+
+<div class="container-fluid px-4 mt-4">
+    {% include 'includes/tables/cards_table.html' %}
+</div>
+
+<script>
+document.getElementById('upload-form').addEventListener('submit', async (e) => {
+    e.preventDefault(); // prevent page reload
+
+    const formData = new FormData(e.target);
+
+    const response = await fetch('/upload-data', {
+        method: 'POST',
+        body: formData
+    });
+
+    const result = await response.json();
+    alert(result.message); // show feedback without leaving page
+    location.reload();
+});
+
+document.getElementById('populate-btn').addEventListener('click', async () => {
+    const response = await fetch('/populate');
+    const result = await response.json();
+    alert(result.message)
+    location.reload();
+});
+
+document.getElementById('truncate-btn').addEventListener('click', async () => {
+    const response = await fetch('/truncate-cards');
+    const result = await response.json();
+    alert(result.message)
+    location.reload();
+});
+</script>
+
+{% endblock %}

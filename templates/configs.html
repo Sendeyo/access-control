@@ -1,0 +1,350 @@
+{% extends 'extends/structure.html' %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <h4 class="mt-4">Device Configs</h4>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item active">
+            Configuration for {{device}} — {{localip}} / {{externalip}}
+        </li>
+    </ol>
+
+    <div class="container">
+
+        <!-- GENERAL -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">General</div>
+            <div class="card-body row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Device Name</label>
+                    <input id="deviceName" type="text" class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">LED Brightness</label>
+                    <input id="ledBrightness" type="number" min="0" max="255" class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Mode</label>
+                    <input id="mode" type="number" min="0" class="form-control">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- LIGHT -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">Light Settings</div>
+            <div class="card-body row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Access Color</label>
+                    <input id="light_access" class="form-control" type="text">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Deny Color</label>
+                    <input id="light_deny" class="form-control" type="text">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Access Animation</label>
+                    <select id="light_accessAnimation" class="form-select">
+                        <option value="solid">Solid</option>
+                        <option value="spin">Spin</option>
+                        <option value="split">Split</option>
+                        <option value="rainbow">Rainbow</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Deny Animation</label>
+                    <select id="light_denyAnimation" class="form-select">
+                        <option value="solid">Solid</option>
+                        <option value="spin">Spin</option>
+                        <option value="split">Split</option>
+                        <option value="rainbow">Rainbow</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Light Duration (ms)</label>
+                    <input id="light_lightDuration" type="number" class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Number of Blinks</label>
+                    <input id="light_numberOfBlinks" type="number" class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Blink ON Duration</label>
+                    <input id="light_blinkOnDuration" type="number" class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Blink OFF Duration</label>
+                    <input id="light_blinkOffDuration" type="number" class="form-control">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SOUND -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">Sound Settings</div>
+            <div class="card-body row g-3">
+
+                <div class="col-md-4">
+                    <div class="form-check">
+                        <input id="sound_tapDetectionSound" type="checkbox" class="form-check-input">
+                        <label class="form-check-label">Tap Detection Sound</label>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-check">
+                        <input id="sound_onStatusSound" type="checkbox" class="form-check-input">
+                        <label class="form-check-label">On Status Sound</label>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Sound Duration (ms)</label>
+                    <input id="sound_soundDuration" type="number" class="form-control">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- WIFI -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">WiFi & Hotspot</div>
+
+            <div class="card-body row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">WiFi SSID</label>
+                    <input id="wifi_ssid" class="form-control" type="text">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">WiFi Password</label>
+                    <input id="wifi_password" class="form-control" type="password">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Hotspot SSID</label>
+                    <input id="hotspot_ssid" class="form-control" type="text">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Hotspot Password</label>
+                    <input id="hotspot_password" class="form-control" type="password">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SERVER -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">Server</div>
+
+            <div class="card-body row g-3">
+
+                <div class="col-md-4">
+                    <div class="form-check">
+                        <input id="server_enable" type="checkbox" class="form-check-input">
+                        <label class="form-check-label">Enabled</label>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Address</label>
+                    <input id="server_address" type="text" class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Port</label>
+                    <input id="server_port" type="number" class="form-control">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MQTT -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">MQTT</div>
+
+            <div class="card-body row g-3">
+
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input id="mqtt_enable" type="checkbox" class="form-check-input">
+                        <label class="form-check-label">Enabled</label>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Host</label>
+                    <input id="mqtt_host" type="text" class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Port</label>
+                    <input id="mqtt_port" type="number" class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Topic</label>
+                    <input id="mqtt_topic" type="text" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">User</label>
+                    <input id="mqtt_user" type="text" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Password</label>
+                    <input id="mqtt_pass" type="password" class="form-control">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- IOT -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">IoT</div>
+
+            <div class="card-body">
+                <div class="form-check">
+                    <input id="iot_enabled" type="checkbox" class="form-check-input">
+                    <label class="form-check-label">Enabled</label>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary w-100" onclick="saveConfig()">Save Configuration</button>
+
+    </div>
+</div>
+
+<script>
+        async function loadConfig() {
+            try {
+                const res = await fetch('/api/config');
+                if (!res.ok) throw new Error("Failed to fetch config");
+                const cfg = await res.json();
+
+                // === General ===
+                document.getElementById('deviceName').value = cfg.deviceName ?? "";
+                document.getElementById('ledBrightness').value = cfg.ledBrightness ?? 0;
+                document.getElementById('mode').value = cfg.mode ?? 0;
+
+                // === Light ===
+                document.getElementById('light_access').value = cfg.light.access ?? "";
+                document.getElementById('light_deny').value = cfg.light.deny ?? "";
+                document.getElementById('light_accessAnimation').value = cfg.light.acessAnimation ?? "solid";
+                document.getElementById('light_denyAnimation').value = cfg.light.denyAnimation ?? "solid";
+                document.getElementById('light_lightDuration').value = cfg.light.lightDuration ?? 0;
+                document.getElementById('light_numberOfBlinks').value = cfg.light.numberOfBlinks ?? 0;
+                document.getElementById('light_blinkOnDuration').value = cfg.light.blinkOnDuration ?? 0;
+                document.getElementById('light_blinkOffDuration').value = cfg.light.blinkOffDuration ?? 0;
+
+                // === Sound ===
+                document.getElementById('sound_tapDetectionSound').checked = cfg.sound.tapDetectionSound ?? false;
+                document.getElementById('sound_onStatusSound').checked = cfg.sound.onStatusSound ?? false;
+                document.getElementById('sound_soundDuration').value = cfg.sound.soundDuration ?? 0;
+
+                // === WiFi ===
+                document.getElementById('wifi_ssid').value = cfg.wifi.ssid ?? "";
+                document.getElementById('wifi_password').value = cfg.wifi.password ?? "";
+
+                // === Hotspot ===
+                document.getElementById('hotspot_ssid').value = cfg.hotspot.ssid ?? "";
+                document.getElementById('hotspot_password').value = cfg.hotspot.password ?? "";
+
+                // === Server ===
+                document.getElementById('server_enable').checked = cfg.server.enable ?? false;
+                document.getElementById('server_address').value = cfg.server.address ?? "";
+                document.getElementById('server_port').value = cfg.server.port ?? 0;
+
+                // === MQTT ===
+                document.getElementById('mqtt_enable').checked = cfg.mqtt.enable ?? false;
+                document.getElementById('mqtt_host').value = cfg.mqtt.host ?? "";
+                document.getElementById('mqtt_port').value = cfg.mqtt.port ?? 0;
+                document.getElementById('mqtt_topic').value = cfg.mqtt.topic ?? "";
+                document.getElementById('mqtt_user').value = cfg.mqtt.user ?? "";
+                document.getElementById('mqtt_pass').value = cfg.mqtt.pass ?? "";
+
+                // === IoT ===
+                document.getElementById('iot_enabled').checked = cfg.iot.enabled ?? false;
+            } catch (err) {
+                alert("Error loading configuration: " + err.message);
+            }
+        }
+
+        async function saveConfig() {
+            const cfg = {
+                deviceName: document.getElementById('deviceName').value,
+                ledBrightness: parseInt(document.getElementById('ledBrightness').value),
+                mode: parseInt(document.getElementById('mode').value),
+                light: {
+                    access: document.getElementById('light_access').value,
+                    deny: document.getElementById('light_deny').value,
+                    acessAnimation: document.getElementById('light_accessAnimation').value,
+                    denyAnimation: document.getElementById('light_denyAnimation').value,
+                    lightDuration: parseInt(document.getElementById('light_lightDuration').value),
+                    numberOfBlinks: parseInt(document.getElementById('light_numberOfBlinks').value),
+                    blinkOnDuration: parseInt(document.getElementById('light_blinkOnDuration').value),
+                    blinkOffDuration: parseInt(document.getElementById('light_blinkOffDuration').value)
+                },
+                sound: {
+                    tapDetectionSound: document.getElementById('sound_tapDetectionSound').checked,
+                    onStatusSound: document.getElementById('sound_onStatusSound').checked,
+                    soundDuration: parseInt(document.getElementById('sound_soundDuration').value)
+                },
+                wifi: {
+                    ssid: document.getElementById('wifi_ssid').value,
+                    password: document.getElementById('wifi_password').value
+                },
+                hotspot: {
+                    ssid: document.getElementById('hotspot_ssid').value,
+                    password: document.getElementById('hotspot_password').value
+                },
+                server: {
+                    enable: document.getElementById('server_enable').checked,
+                    address: document.getElementById('server_address').value,
+                    port: parseInt(document.getElementById('server_port').value)
+                },
+                mqtt: {
+                    enable: document.getElementById('mqtt_enable').checked,
+                    host: document.getElementById('mqtt_host').value,
+                    port: parseInt(document.getElementById('mqtt_port').value),
+                    topic: document.getElementById('mqtt_topic').value,
+                    user: document.getElementById('mqtt_user').value,
+                    pass: document.getElementById('mqtt_pass').value
+                },
+                iot: {
+                    enabled: document.getElementById('iot_enabled').checked
+                }
+            };
+
+            const res = await fetch('/api/config', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(cfg, null, 2)
+            });
+
+            if (res.ok) alert("✅ Configuration saved successfully!");
+            else alert("❌ Failed to save configuration.");
+        }
+
+        loadConfig();
+    </script>
+
+    
+{% endblock content %}

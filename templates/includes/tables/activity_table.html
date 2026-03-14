@@ -1,0 +1,66 @@
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>
+            <i class="fas fa-address-card"></i> &nbsp; Activity Logs
+
+        </span>
+
+
+        <div class="btn-group" role="group" aria-label="Basic outlined example">
+            <a href="/download-data" class="btn btn-sm btn-outline-secondary"><i class="fas fa-download"></i>&nbsp;
+                Download activities</a>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <table id="datatablesSimple">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>CATEGORY</th>
+                    <th>DEVICE</th>
+                    <th>CARD</th>
+                    <th>ACCESS</th>
+                    <th>REASON</th>
+                    <th>TIME</th>
+                </tr>
+            </thead>
+            <tfoot>
+                <tr>
+                    <th>ID</th>
+                    <th>CATEGORY</th>
+                    <th>DEVICE</th>
+                    <th>CARD</th>
+                    <th>ACCESS</th>
+                    <th>REASON</th>
+                    <th>TIME</th>
+                </tr>
+            </tfoot>
+            <tbody>
+                {% if activities %}
+                {% for activity in activities%}
+                <tr
+                class="table-primary"
+                
+                >
+                    <td>{{ activity.id }}</td>
+                    <td>{{ activity.category }}</td>
+                    <td>{{ activity.device }}</td>
+                    <td>{{ activity.card }}</td>
+                    <td>{{ activity.access }}</td>
+                    <td>{{ activity.reason }}</td>
+                    <td>{{ activity.created_at.strftime("%b %d, %Y %I:%M %p") }}</td>
+                </tr>
+
+                {% endfor %}
+                {% endif %}
+
+            </tbody>
+        </table>
+        <div id="uploader" class="mt-4 d-flex justify-content-between align-items-center">
+            <a href=""></a>
+            <button id="truncate-btn" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>&nbsp; CLEAR ALL DATA</button>
+        </div>
+
+    </div>
+</div>

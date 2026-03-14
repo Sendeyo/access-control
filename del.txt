@@ -1,0 +1,3 @@
+{"type":"access","time":1730040202,"isKnown":"true","access":"Admin","username":"Max Sendeyo","uid":"ee4a1cb3"}
+
+{"type":"access","time":1730040217,"isKnown":"false","access":"Denied","username":"Unknown","uid":"74a5253"}

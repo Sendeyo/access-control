@@ -1,0 +1,137 @@
+{% extends 'extends/structure.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        :root {
+            --battery-low: #ff4444;
+            --battery-medium: #ffbb33;
+            --battery-high: #00C851;
+        }
+        
+        .navbar {
+            background-color: #2c3e50;
+            color: white;
+        }
+        .battery-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .battery-level {
+            width: 60px;
+            height: 30px;
+            border: 2px solid #333;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        .battery-fill {
+            height: 100%;
+            background-color: var(--battery-high);
+            width: {{ initial_battery }}%;
+            transition: width 0.5s ease, background-color 0.5s ease;
+        }
+        .battery-percent {
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .status-granted {
+            color: #00C851;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <!-- <h2>Real-time Access Log</h2> -->
+            <table id="logTable">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Card ID</th>
+                        <th>Device</th>
+                        <th>Access</th>
+                    </tr>
+                </thead>
+                <tbody id="logBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+   <!-- Add this to your existing JavaScript -->
+<script>
+    const eventSource = new EventSource('/events');
+    eventSource.onmessage = function(event) {
+        const data = JSON.parse(event.data);
+        
+        if (data.type === "tap") {
+            // Handle tap event
+            const row = `
+            <tr style="background: ${data.access ? '#e8f5e9' : '#ffebee'}">
+                <td>${new Date(data.timestamp).toLocaleString()}</td>
+                <td>${data.card_id}</td>
+                <td>${data.device_name}</td>
+                <td>${data.access ? '✓ Granted' : '✗ Denied'}</td>
+            </tr>`;
+            document.getElementById('logBody').insertAdjacentHTML('afterbegin', row);
+        }
+        else if (data.type === "battery") {
+            // Handle battery update
+            updateBattery(data.battery_level);
+        }
+    };
+
+    function updateBattery(level) {
+        const batteryFill = document.getElementById('batteryFill');
+        const batteryPercent = document.getElementById('batteryPercent');
+        
+        batteryFill.style.width = `${level}%`;
+        batteryPercent.textContent = `${level}%`;
+        
+        // Change color based on level
+        if (level < 20) {
+            batteryFill.style.backgroundColor = 'var(--battery-low)';
+        } else if (level < 50) {
+            batteryFill.style.backgroundColor = 'var(--battery-medium)';
+        } else {
+            batteryFill.style.backgroundColor = 'var(--battery-high)';
+        }
+    }
+</script>
+</body>
+</html>
+
+{% endblock content %}
